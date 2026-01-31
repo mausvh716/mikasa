@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat with Mikasa</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #fff;
+  }
+  .chat-container {
+    width: 400px;
+    max-width: 90%;
+    background: #2c2c2c;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chat-box {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+  }
+  .message {
+    display: flex;
+    margin: 5px 0;
+    align-items: flex-end;
+  }
+  .user { justify-content: flex-end; }
+  .bot { justify-content: flex-start; }
+  .message img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+  .text {
+    max-width: 70%;
+    padding: 8px 12px;
+    border-radius: 15px;
+  }
+  .user .text { background: #00d1b2; color: #1e1e1e; }
+  .bot .text { background: #f0a500; color: #1e1e1e; }
+  .input-container {
+    display: flex;
+    border-top: 1px solid #444;
+  }
+  input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: #1e1e1e;
+    color: #fff;
+  }
+  button {
+    padding: 10px;
+    border: none;
+    background: #00d1b2;
+    color: #1e1e1e;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div id="chat-box" class="chat-box"></div>
+  <div class="input-container">
+    <input type="text" id="user-input" placeholder="Talk to Mikasa...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+const mikasaAvatar = "https://toppng.com/uploads/preview/mikasa-ackerman-attack-on-titan-mikasa-png-transparent-clipart-179917.png";
+
+function sendMessage() {
+  const inputBox = document.getElementById('user-input');
+  const chatBox = document.getElementById('chat-box');
+  const userText = inputBox.value.trim();
+  if (!userText) return;
+
+  const userMessage = document.createElement('div');
+  userMessage.className = 'message user';
+  userMessage.innerHTML = `<div class="text">${userText}</div>`;
+  chatBox.appendChild(userMessage);
+  inputBox.value = '';
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  const botMessage = document.createElement('div');
+  botMessage.className = 'message bot';
+  botMessage.innerHTML = `<img src="${mikasaAvatar}"><div class="text">Mikasa is typing...</div>`;
+  chatBox.appendChild(botMessage);
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  setTimeout(() => {
+    botMessage.querySelector('.text').textContent = "I'm here. Speak.";
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
